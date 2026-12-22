@@ -1,0 +1,26 @@
+﻿responden,skenario,pasangan,A,B,C,D
+R01,S01,fg_01_bg_01,Alpha + Lab,Alpha,MIXED_CLONE + Lab,MIXED_CLONE
+R01,S02,fg_02_bg_02,MIXED_CLONE + Lab,MIXED_CLONE,Alpha + Lab,Alpha
+R01,S03,fg_03_bg_03,MIXED_CLONE,Alpha + Lab,MIXED_CLONE + Lab,Alpha
+R01,S04,fg_01_bg_04,Alpha,MIXED_CLONE + Lab,MIXED_CLONE,Alpha + Lab
+R01,S05,fg_04_bg_05,MIXED_CLONE + Lab,Alpha,MIXED_CLONE,Alpha + Lab
+R02,S01,fg_01_bg_01,MIXED_CLONE + Lab,MIXED_CLONE,Alpha + Lab,Alpha
+R02,S02,fg_02_bg_02,Alpha,Alpha + Lab,MIXED_CLONE + Lab,MIXED_CLONE
+R02,S03,fg_03_bg_03,Alpha + Lab,MIXED_CLONE + Lab,Alpha,MIXED_CLONE
+R02,S04,fg_01_bg_04,MIXED_CLONE,Alpha + Lab,Alpha,MIXED_CLONE + Lab
+R02,S05,fg_04_bg_05,MIXED_CLONE + Lab,Alpha,MIXED_CLONE,Alpha + Lab
+R03,S01,fg_01_bg_01,Alpha,MIXED_CLONE + Lab,MIXED_CLONE,Alpha + Lab
+R03,S02,fg_02_bg_02,Alpha,Alpha + Lab,MIXED_CLONE + Lab,MIXED_CLONE
+R03,S03,fg_03_bg_03,MIXED_CLONE,Alpha + Lab,MIXED_CLONE + Lab,Alpha
+R03,S04,fg_01_bg_04,MIXED_CLONE,Alpha + Lab,Alpha,MIXED_CLONE + Lab
+R03,S05,fg_04_bg_05,MIXED_CLONE,Alpha + Lab,MIXED_CLONE + Lab,Alpha
+R04,S01,fg_01_bg_01,MIXED_CLONE,Alpha + Lab,Alpha,MIXED_CLONE + Lab
+R04,S02,fg_02_bg_02,Alpha + Lab,Alpha,MIXED_CLONE,MIXED_CLONE + Lab
+R04,S03,fg_03_bg_03,MIXED_CLONE + Lab,Alpha,MIXED_CLONE,Alpha + Lab
+R04,S04,fg_01_bg_04,Alpha + Lab,Alpha,MIXED_CLONE + Lab,MIXED_CLONE
+R04,S05,fg_04_bg_05,Alpha + Lab,MIXED_CLONE + Lab,Alpha,MIXED_CLONE
+R05,S01,fg_01_bg_01,MIXED_CLONE + Lab,MIXED_CLONE,Alpha + Lab,Alpha
+R05,S02,fg_02_bg_02,MIXED_CLONE,MIXED_CLONE + Lab,Alpha,Alpha + Lab
+R05,S03,fg_03_bg_03,Alpha,MIXED_CLONE,Alpha + Lab,MIXED_CLONE + Lab
+R05,S04,fg_01_bg_04,MIXED_CLONE + Lab,MIXED_CLONE,Alpha + Lab,Alpha
+R05,S05,fg_04_bg_05,Alpha,MIXED_CLONE,Alpha + Lab,MIXED_CLONE + Lab

@@ -1,0 +1,6 @@
+﻿skenario,pasangan,A,B,C,D
+Q01,fg_01_bg_01,Alpha,MIXED_CLONE + Lab,MIXED_CLONE,Alpha + Lab
+Q02,fg_02_bg_02,MIXED_CLONE + Lab,MIXED_CLONE,Alpha + Lab,Alpha
+Q03,fg_03_bg_03,MIXED_CLONE,Alpha + Lab,Alpha,MIXED_CLONE + Lab
+Q04,fg_01_bg_04,Alpha + Lab,Alpha,MIXED_CLONE + Lab,MIXED_CLONE
+Q05,fg_04_bg_05,MIXED_CLONE,Alpha,Alpha + Lab,MIXED_CLONE + Lab

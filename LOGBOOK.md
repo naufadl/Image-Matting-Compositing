@@ -13,3 +13,19 @@
 | Membandingkan BG dan GT secara visual | Sudut kamera bergeser, terutama pada pasangan boneka. Bagian bawah objek terpotong pada kedua GT. Tangan terlihat pada FG boneka. |
 | Menyusun hipotesis | Draf prediksi dan rancangan pengujian tersedia di `HIPOTESIS.md`. |
 
+Hipotesis dicatat pada commit `11fa4d8`. Tahap berikutnya adalah memperbaiki pemotretan dan menyiapkan anotasi.
+
+## 22 Desember 2026 — Implementasi dan evaluasi
+
+| Kegiatan | Hasil |
+|---|---|
+| Menyusun ulang dataset | Tanaman diganti charger. Tersedia 10 foto utama dan 10 pendamping. Hanya gajah memiliki GT komposit. |
+| Memproses empat trimap | PyMatting menghasilkan empat matte dan foreground transparan pada 960 × 1280. |
+| Menguji blending dan harmonisasi | Lima pasangan menghasilkan 20 komposit. Statistik Lab dihitung per kanal. |
+| Mengevaluasi acuan | PSNR, SSIM dan LPIPS dihitung untuk GT 03. Dua acuan alpha 200 × 200 masih identik dengan draf otomatis. |
+| Mengubah kernel Gaussian | Empat ukuran diuji pada FG 03 dan BG 03. Kernel 3 mereproduksi baseline. |
+| Menyiapkan uji responden | Lima paket gambar diacak dan draf Google Form dibuat. Rekap awal masih kosong. |
+| Menguji reproduksi dan demo | Pipeline berjalan berurutan. Input trimap dan mask biner diuji. Gambar survei serta data jawaban lama dipertahankan. |
+
+Tahap berikutnya adalah validasi acuan manual, pengumpulan suara, penulisan analisis pribadi dan perekaman demo.
+
