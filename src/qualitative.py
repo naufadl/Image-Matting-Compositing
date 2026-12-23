@@ -1,10 +1,9 @@
-"""Buat set uji buta dan rekap pilihan A-D. Jalankan ulang setelah mengisi votes.csv."""
+"""Pembuatan gambar uji buta dan rekap suara A–D dari votes.csv."""
 import argparse
 import csv
 import random
 from collections import Counter
 from pathlib import Path
-
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -65,7 +64,7 @@ def render(pair, order, path):
 
 
 def import_answers(path, questions):
-    """Impor semua respons lengkap tanpa menyimpan inisial atau email."""
+    """Impor respons tanpa menyimpan inisial atau email."""
     with path.open(encoding="utf-8-sig",newline="") as stream:
         header = stream.readline()
         stream.seek(0)
@@ -89,10 +88,12 @@ def main():
     rows = design(pairs)
     questions = [r[0] for r in rows]
     key = ADMIN/"key.csv"
-    if key.exists() and read(key)[1:] != rows:
+    previous = read(key)[1:] if key.exists() else []
+    votes = ADMIN/"votes.csv"
+    if previous and previous != rows and (previous != rows[:len(previous)] or
+                                          (votes.exists() and read(votes)[1:])):
         raise ValueError("Kunci berbeda dari survei yang sudah disiapkan.")
     write(key, ["skenario","pasangan",*LABELS],rows)
-    votes = ADMIN/"votes.csv"
     old = read(votes)[1:] if votes.exists() else []
     answers = import_answers(args.forms,questions) if args.forms else old
     if args.forms and answers[:len(old)] != old:
@@ -103,7 +104,7 @@ def main():
             raise ValueError(f"Jawaban belum lengkap atau tidak valid pada {row[0]}")
         for (q,_,*order),v in zip(rows,row[1:]):
             counts[q,order[LABELS.index(v)]] += 1
-    if args.forms or not votes.exists():
+    if args.forms or not old:
         write(votes,["responden",*questions],answers)
     table = []
     for q,pair,*order in rows:

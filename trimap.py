@@ -1,4 +1,4 @@
-"""Editor trimap manual. Jalankan python trimap.py dari folder proyek."""
+"""Editor trimap manual untuk foto foreground."""
 import re
 import tkinter as tk
 from pathlib import Path
@@ -111,9 +111,7 @@ class Editor:
         try:
             with Image.open(source) as src:
                 photo = ImageOps.exif_transpose(src).convert("RGB")
-            draft = path.parent / "drafts" / path.name
-            use_draft = not path.exists() and draft.exists()
-            mask = load_mask(draft if use_draft else path, photo.size)
+            mask = load_mask(path, photo.size)
         except (OSError, ValueError) as exc:
             messagebox.showerror("Gagal membuka", str(exc))
             return
@@ -122,8 +120,6 @@ class Editor:
         self.dirty, self.view = False, 0
         self.last = None
         self.root.title(f"{source.name}  →  {path.name}  |  Trimap manual")
-        if use_draft:
-            self.root.title(f"{source.name} | Draf awal — periksa dan koreksi sebelum menyimpan")
         self.fit()
 
     def fit(self):
@@ -152,7 +148,7 @@ class Editor:
         elif self.view == 1:
             frame = labels.convert("RGB")
 
-            # Bedakan area luar foto dari label unknown.
+            # Warna di luar foto berbeda dari warna area unknown.
             outside = labels.point(lambda p: 255 if p == 127 else 0)
             frame.paste("#182331", (0, 0, *size), outside)
         self.display = ImageTk.PhotoImage(frame)
@@ -219,8 +215,8 @@ class Editor:
             return False
         counts = self.mask.histogram()
         missing = [name for v, name in LABELS.items() if not counts[v]]
-        if missing and not messagebox.askyesno("Trimap belum lengkap",
-                "Label yang belum ada: " + ", ".join(missing) + ". Simpan sebagai draf?"):
+        if missing:
+            messagebox.showwarning("Trimap belum lengkap", "Label yang belum ada: " + ", ".join(missing))
             return False
         try:
             save_mask(self.mask, self.path)
@@ -229,7 +225,7 @@ class Editor:
             return False
         self.dirty = False
         self.render()
-        self.status.set(("Draf tersimpan di " if missing else "Tersimpan di ") + str(self.path))
+        self.status.set("Tersimpan di " + str(self.path))
         return True
 
 

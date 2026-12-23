@@ -1,4 +1,4 @@
-"""Bandingkan alpha feathering dan Poisson MIXED_CLONE tanpa harmonisasi."""
+"""Perbandingan alpha feathering dan Poisson MIXED_CLONE sebelum harmonisasi."""
 import argparse
 import csv
 from pathlib import Path
@@ -15,6 +15,7 @@ SCENES = [
     ("03", "03", .50, 1.054, .757),
     ("01", "04", .23, .938, .168),
     ("04", "05", .52, .958, .430),
+    ("02", "04", .23, .945, .205),
 ]
 
 
@@ -39,7 +40,7 @@ def blend(fg, bg, x, bottom, height, kernel=3, threshold=128, original=None):
     left, top = round(x * w) - nw // 2, round(bottom * h) - nh
     if min(nh, nw) < 4 or left >= w or top >= h or left+nw <= 0 or top+nh <= 0:
         raise ValueError("Objek terlalu kecil atau di luar gambar.")
-    # Gunakan satu transformasi geometris untuk kedua metode.
+    # Skala dan posisi objek sama untuk kedua metode.
     obj = cv.resize(fg[v:v+fh, u:u+fw], (nw, nh),
                     interpolation=cv.INTER_AREA if nh < fh else cv.INTER_LINEAR)
     # Margin melindungi tepi mask dari pemotongan internal seamlessClone.
@@ -55,7 +56,7 @@ def blend(fg, bg, x, bottom, height, kernel=3, threshold=128, original=None):
     mask = cv.inRange(alpha, threshold, 255)
     clone_src = src
     if original is not None:
-        # Sertakan kontras di kedua sisi kontur dari foto sebelum matting.
+        # Foto asli mempertahankan kontras di kedua sisi kontur.
         original = cv.resize(original, (fg.shape[1], fg.shape[0]), interpolation=cv.INTER_AREA)
         sx, sy = nw/fw, nh/fh
         transform = np.float32([[sx, 0, pad-u*sx+(sx-1)/2],

@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Hasil lokal demo.py
+/results/demo/
+/results/demo_blending/

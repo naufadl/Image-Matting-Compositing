@@ -1,4 +1,4 @@
-"""Evaluasi komposit, statistik Lab, dan alpha pada crop beranotasi manual."""
+"""Evaluasi komposit, statistik Lab, dan alpha pada dua crop acuan."""
 import csv
 from pathlib import Path
 
@@ -105,10 +105,7 @@ def alpha_crops():
             if annotation.mode != "L" or annotation.size != (200, 200):
                 raise ValueError(f"{gt} harus PNG grayscale 8-bit 200 x 200.")
             values = alpha_scores(np.asarray(matte.crop(box)), np.asarray(annotation), np.asarray(tri))
-            status = "OK"
-            suggestion = folder/"suggestions"/f"suggestion_{key}.png"
-            if suggestion.exists() and np.array_equal(np.asarray(annotation), np.asarray(Image.open(suggestion))):
-                status = "Identik dengan suggestion otomatis"
+            status = "Metrik dihitung"
         rows.append([key, x, y, count, gt.name, status, *values])
     write("alpha.csv", "fg x y unknown_pixels reference status sad_raw mse", rows)
 

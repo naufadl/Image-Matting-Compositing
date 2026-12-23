@@ -35,7 +35,7 @@ def harmonize(fg, bg, threshold=128, strength=1.0):
     if strength:
         bgr = cv.cvtColor(adjusted.astype(np.float32), cv.COLOR_LAB2BGR)
         out[:, :, :3] = np.rint(255 * bgr.clip(0, 1)).astype(np.uint8)
-    # Ukur ulang warna aktual setelah konversi dan pembulatan ke PNG 8-bit.
+    # Statistik akhir dihitung dari warna hasil konversi ke 8-bit.
     after = stats(lab(out[:, :, :3]), mask)
     return out, before, after, target
 

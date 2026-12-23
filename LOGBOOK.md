@@ -21,11 +21,24 @@ Hipotesis dicatat pada commit `11fa4d8`. Tahap berikutnya adalah memperbaiki pem
 |---|---|
 | Menyusun ulang dataset | Tanaman diganti charger. Tersedia 10 foto utama dan 10 pendamping. Hanya gajah memiliki GT komposit. |
 | Memproses empat trimap | PyMatting menghasilkan empat matte dan foreground transparan pada 960 × 1280. |
-| Menguji blending dan harmonisasi | Lima pasangan menghasilkan 20 komposit. Statistik Lab dihitung per kanal. |
-| Mengevaluasi acuan | PSNR, SSIM dan LPIPS dihitung untuk GT 03. Dua acuan alpha 200 × 200 masih identik dengan draf otomatis. |
+| Menguji blending dan harmonisasi | Enam pasangan menghasilkan 24 komposit. Statistik Lab dihitung per kanal. |
+| Mengevaluasi acuan | PSNR, SSIM dan LPIPS dihitung untuk GT 03. Evaluasi alpha menggunakan dua crop berukuran 200 × 200 piksel. |
 | Mengubah kernel Gaussian | Empat ukuran diuji pada FG 03 dan BG 03. Kernel 3 mereproduksi baseline. |
-| Menyiapkan uji responden | Lima paket gambar diacak dan draf Google Form dibuat. Rekap awal masih kosong. |
+| Menyiapkan uji responden | Lima paket awal diganti dengan satu draf Google Form berisi gambar Q01–Q06. Rekap diuji terpisah dengan tujuh respons simulasi. |
 | Menguji reproduksi dan demo | Pipeline berjalan berurutan. Input trimap dan mask biner diuji. Gambar survei serta data jawaban lama dipertahankan. |
 
 Tahap berikutnya adalah validasi acuan manual, pengumpulan suara, penulisan analisis pribadi dan perekaman demo.
 
+
+## 23 Desember 2026 — Uji akhir program
+
+| Kegiatan | Hasil |
+|---|---|
+| Menjalankan `python run_all.py` | Tujuh tahap selesai. Empat matte dan enam pasangan menghasilkan 24 komposit. Pengujian kernel 3, 7, 15 dan 31 menggunakan foto acuan gajah. |
+| Menguji demo dan editor | Demo menerima trimap dan mask biner. Uji tombol secara simulasi mencakup penggantian kernel, kekuatan Lab dan tampilan matting. Penyimpanan editor diuji pada salinan sementara. |
+| Memeriksa dua acuan alpha | Seluruh perubahan berada di area *unknown*. Ukuran dan format kedua PNG sesuai dengan masukan program evaluasi. |
+| Menghitung ulang galat alpha | FG 02 menghasilkan SAD 546,5686 dan MSE 0,020850. FG 03 menghasilkan SAD 296,4157 dan MSE 0,019625. |
+| Memeriksa data dan survei | EXIF model kamera dan waktu terbaca pada 20 berkas. Enam gambar survei beserta kuncinya identik saat dibuat ulang. |
+| Merekap survei | 18 respons lengkap menghasilkan 108 suara. Alpha dan Alpha + Lab masing-masing memperoleh 48 suara, MIXED_CLONE 9 suara dan MIXED_CLONE + Lab 3 suara. Hasil per soal sesuai dengan kunci Q01–Q06. |
+
+Tindak lanjut mencakup pemeriksaan bukti kertas NRP bertanggal, izin foto dan validasi acuan manual.

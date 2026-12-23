@@ -22,7 +22,7 @@ def extract(photo, mask, limit, epsilon):
         raise ValueError(f"Ukuran foto dan trimap berbeda: {photo}, {mask}")
     if set(np.unique(trimap)) != {0, 128, 255}:
         raise ValueError(f"{mask} harus memiliki tiga label 0, 128, 255")
-    # Batasi ukuran matriks Laplacian. Nearest menjaga label trimap tetap diskret.
+    # Resolusi dibatasi agar matriks Laplacian muat di memori. Interpolasi nearest menjaga nilai label.
     image.thumbnail((limit, limit), Image.Resampling.LANCZOS)
     trimap = trimap.resize(image.size, Image.Resampling.NEAREST)
     rgb = np.asarray(image, dtype=np.float64) / 255
@@ -41,13 +41,11 @@ def extract(photo, mask, limit, epsilon):
     return image, trimap, matte, cutout
 
 
-def preview(images, name, draft):
+def preview(images, name):
     row = Image.new("RGB", (900, 298), "#152535")
     draw = ImageDraw.Draw(row)
     for j, (img, title) in enumerate(zip(images, ["Foto", "Trimap", "Alpha", "Foreground"])):
         x = 14 + j * 222
-        if j == 1 and draft:
-            title += " (draf)"
         draw.text((x, 7), name + "  /  " + title, fill="white")
         tile = ImageOps.contain(img, (205, 265))
         if img.mode == "RGBA":
@@ -82,14 +80,13 @@ def main():
         mask = args.trimap or data/"trimap"/f"trimap_{key}.png"
         if not mask.is_file():
             raise FileNotFoundError(f"Trimap belum disimpan: {mask}")
-        draft = mask.parent.name == "drafts"
         print(photo.name, mask, flush=True)
         start = perf_counter()
         images = extract(photo, mask, args.max_side, args.epsilon)
         elapsed = round(perf_counter()-start, 3)
         images[2].save(output/f"alpha_{key}.png")
         images[3].save(output/f"foreground_{key}.png")
-        rows.append(preview(images, photo.stem, draft))
+        rows.append(preview(images, photo.stem))
         source = mask.relative_to(ROOT) if mask.is_relative_to(ROOT) else mask
         records.append([photo.name, source.as_posix(), *images[0].size,
                         args.epsilon, elapsed])

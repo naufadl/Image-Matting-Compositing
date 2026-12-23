@@ -1,4 +1,4 @@
-"""Editor ground truth manual untuk crop yang dibuat src/evaluation.py."""
+"""Editor anotasi alpha untuk crop dari src/evaluation.py."""
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -13,7 +13,7 @@ MODES = ["Panduan", "Alpha", "Foto asli", "Cek di papan catur"]
 
 
 def brush(alpha, covered, unknown, point, radius, value, softness, lock):
-    """Bagian tengah kuas menetapkan nilai. Tepi membaur dengan goresan lama."""
+    """Nilai alpha di tengah kuas tetap, sedangkan tepinya membaur dengan goresan sebelumnya."""
     x, y = point
     x0, x1 = max(0, int(x)-radius-1), min(200, int(x)+radius+2)
     y0, y1 = max(0, int(y)-radius-1), min(200, int(y)+radius+2)
@@ -52,7 +52,7 @@ class Editor:
         for title, action in [("02  Boneka pink", lambda: self.open("02")),
                               ("03  Gajah", lambda: self.open("03")),
                               ("Undo [Z]", self.undo), ("Pas layar [R]", self.fit),
-                              ("Draf [D]", self.draft), ("Simpan final [S]", self.finish),
+                              ("Simpan final [S]", self.finish),
                               ("Manual [N]", self.manual)]:
             ttk.Button(bar, text=title, command=action).pack(side="left", padx=2)
         ttk.Label(root, textvariable=self.info, padding=5).pack(side="bottom", fill="x")
@@ -72,7 +72,7 @@ class Editor:
         for label in MODES:
             ttk.Radiobutton(panel, text=label, variable=self.mode, value=label,
                             command=self.render).pack(anchor="w")
-        ttk.Label(panel, text="Magenta = belum diperiksa\nShift + kiri: terima nilai draf\nKiri: lukis   •   Kanan: geser\nScroll: zoom   •   V: tampilan").pack(pady=7)
+        ttk.Label(panel, text="Magenta = belum diperiksa\nKiri: lukis   •   Kanan: geser\nScroll: zoom   •   V: tampilan").pack(pady=7)
         self.canvas = c = tk.Canvas(root, bg="#182230", highlightthickness=0, cursor="crosshair")
         c.pack(fill="both", expand=True)
         self.open("02")
@@ -86,15 +86,14 @@ class Editor:
         c.bind("<B3-Motion>", self.pan)
         c.bind("<MouseWheel>", self.zoom)
         for key, fn in {"z": self.undo, "r": self.fit, "s": self.finish,
-                        "d": self.draft, "v": self.toggle}.items():
+                        "v": self.toggle}.items():
             root.bind(key, lambda e, action=fn: action())
         root.protocol("WM_DELETE_WINDOW", self.close)
 
     def confirm(self):
         if not self.dirty:
             return True
-        choice = messagebox.askyesnocancel("Anotasi", "Simpan perubahan sebagai draf?")
-        return choice is not None and (not choice or self.draft())
+        return messagebox.askyesno("Anotasi", "Buang perubahan yang belum disimpan?")
 
     def close(self):
         if self.confirm():
@@ -110,25 +109,13 @@ class Editor:
         self.key = key
         self.photo, self.unknown = photo, tri == 128
         self.path = OUTPUT/f"alpha_gt_{key}.png"
-        self.temp = OUTPUT/f"draft_{key}.npz"
-        suggestion = OUTPUT/"suggestions"/f"suggestion_{key}.png"
         self.tri = tri
         self.alpha, self.covered = tri.copy(), ~self.unknown
         status = "Mulai dari trimap. Tandai area magenta."
-        if self.temp.exists() and (not self.path.exists() or self.temp.stat().st_mtime_ns > self.path.stat().st_mtime_ns):
-            with np.load(self.temp) as draft:
-                self.alpha, self.covered = draft["alpha"], draft["covered"]
-            status = "Draf dimuat. Evaluasi hanya membaca PNG final."
-        elif self.path.exists():
+        if self.path.exists():
             self.alpha = np.array(Image.open(self.path).convert("L"))
             self.covered[:] = True
             status = "Anotasi final dimuat."
-        elif suggestion.exists():
-            with Image.open(suggestion) as src:
-                if src.mode != "L" or src.size != (200, 200):
-                    raise ValueError("Ukuran atau format draf alpha tidak sesuai.")
-                self.alpha[self.unknown] = np.asarray(src)[self.unknown]
-            status = "Draf berbasis warna. Tekan V untuk memeriksa alpha, lalu koreksi atau terima per area."
         self.info.set(status)
         self.history = []
         self.last = None
@@ -216,7 +203,6 @@ class Editor:
             self.info.set("Foto asli hanya untuk dilihat. Tekan V untuk mengganti tampilan.")
             return
         self.history = self.history[-29:] + [(self.alpha.copy(), self.covered.copy())]
-        self.review = bool(e.state & 1)
         self.last = self.point(e)
         self.paint(e)
 
@@ -226,11 +212,6 @@ class Editor:
         end = self.point(e)
         steps = max(1, int(np.ceil(np.linalg.norm(np.subtract(end, self.last))/max(1, self.radius.get()/2))))
         for point in np.linspace(self.last, end, steps+1)[1:]:
-            if self.review:
-                # Shift hanya menandai area yang sudah diperiksa tanpa mengubah alpha.
-                yy, xx = np.ogrid[:200, :200]
-                self.covered[(xx-point[0])**2 + (yy-point[1])**2 <= self.radius.get()**2] = True
-                continue
             brush(self.alpha, self.covered, self.unknown, point, self.radius.get(),
                   self.value.get(), self.soft.get()/100, self.lock.get())
         self.last, self.dirty = end, True
@@ -243,20 +224,11 @@ class Editor:
             self.dirty = True
             self.render()
 
-    def draft(self):
-        OUTPUT.mkdir(parents=True, exist_ok=True)
-        tmp = self.temp.with_suffix(".tmp.npz")
-        np.savez_compressed(tmp, alpha=self.alpha, covered=self.covered)
-        tmp.replace(self.temp)
-        self.dirty = False
-        self.info.set(f"Draf tersimpan di {self.temp.name}")
-        return True
-
     def finish(self):
         if (self.unknown & ~self.covered).any():
             self.mode.set(MODES[0])
             self.render()
-            messagebox.showinfo("Belum selesai", "Lengkapi area magenta atau tekan D untuk menyimpan draf.")
+            messagebox.showinfo("Belum selesai", "Lengkapi area magenta sebelum menyimpan.")
             return
         if not messagebox.askyesno("Simpan final", f"Simpan {self.path.name} untuk evaluasi?"):
             return

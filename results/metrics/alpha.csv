@@ -1,3 +1,3 @@
 fg,x,y,unknown_pixels,reference,status,sad_raw,mse
-02,240,80,6141,alpha_gt_02.png,Identik dengan suggestion otomatis,523.2352941176471,0.01934798542091179
-03,130,570,3464,alpha_gt_03.png,Identik dengan suggestion otomatis,305.47843137254904,0.019783122142576184
+02,240,80,6141,alpha_gt_02.png,Metrik dihitung,546.5686274509803,0.02085049021955593
+03,130,570,3464,alpha_gt_03.png,Metrik dihitung,296.4156862745098,0.019625406110458495

@@ -1,4 +1,4 @@
-"""Reproduksi semua tahap dari foto, anotasi, dan suara yang tersedia."""
+"""Urutan pemrosesan foto, evaluasi anotasi, dan rekap suara."""
 import os
 import subprocess
 import sys

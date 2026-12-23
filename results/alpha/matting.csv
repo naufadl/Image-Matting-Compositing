@@ -1,5 +1,5 @@
 image,trimap,width,height,epsilon,seconds
-fg_01.jpg,data/trimap/trimap_01.png,960,1280,1e-07,2.981
-fg_02.jpg,data/trimap/trimap_02.png,960,1280,1e-07,4.93
-fg_03.jpg,data/trimap/trimap_03.png,960,1280,1e-07,3.961
-fg_04.jpg,data/trimap/trimap_04.png,960,1280,1e-07,2.821
+fg_01.jpg,data/trimap/trimap_01.png,960,1280,1e-07,1.537
+fg_02.jpg,data/trimap/trimap_02.png,960,1280,1e-07,2.804
+fg_03.jpg,data/trimap/trimap_03.png,960,1280,1e-07,2.196
+fg_04.jpg,data/trimap/trimap_04.png,960,1280,1e-07,1.658

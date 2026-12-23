@@ -1,4 +1,4 @@
-"""Live demo matting, alpha blending, MIXED_CLONE dan harmonisasi Lab."""
+"""Demo interaktif matting, alpha blending, MIXED_CLONE, dan harmonisasi Lab."""
 import argparse
 from pathlib import Path
 import sys
@@ -66,7 +66,7 @@ def main():
         images = extract(a.image, path, a.max_side, 1e-7)
     for label, im in zip(("input", "trimap", "matte", "foreground"), images):
         im.save(a.output/f"{label}.png")
-    preview(images, "Demo", False).save(a.output/"matting.jpg")
+    preview(images, "Demo").save(a.output/"matting.jpg")
     fg = cv.cvtColor(np.asarray(images[3]), cv.COLOR_RGBA2BGRA)
     with Image.open(a.bg) as source:
         background = ImageOps.exif_transpose(source).convert("RGB")
